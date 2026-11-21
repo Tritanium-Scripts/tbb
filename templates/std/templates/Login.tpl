@@ -22,4 +22,5 @@
   </td></tr>
 </table>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('login')}" />{plugin_hook hook=PlugIns::HOOK_TPL_LOGIN_BUTTONS}</p>
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

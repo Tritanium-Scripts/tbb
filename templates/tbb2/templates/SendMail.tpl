@@ -32,4 +32,5 @@
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('send_mail')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="reset" />{plugin_hook hook=PlugIns::HOOK_TPL_PROFILE_SEND_MAIL_BUTTONS}</p>
 <input type="hidden" name="send" value="yes" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

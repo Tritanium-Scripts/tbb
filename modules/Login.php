@@ -71,6 +71,8 @@ class Login extends PublicModule
             //Check login data
             case 'verify':
             PlugIns::getInstance()->callHook(PlugIns::HOOK_LOGIN_VERIFY);
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             if(empty($this->loginName))
                 $this->errors[] = Language::getInstance()->getString('please_enter_your_user_name');
             if(empty($this->loginPass))
@@ -171,6 +173,8 @@ class Login extends PublicModule
             PlugIns::getInstance()->callHook(PlugIns::HOOK_LOGIN_REQUEST_NEW_PASSWORD);
             if(Functions::getValueFromGlobals('send') == '1')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(empty($this->loginName))
                     $this->errors[] = Language::getInstance()->getString('please_enter_your_user_name');
                 else
@@ -223,6 +227,7 @@ class Login extends PublicModule
         }
         //Show form (again)
         Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__), ['loginName' => $this->loginName,
+            'csrfToken' => Auth::getInstance()->getCSRFToken(),
             'errors' => $this->errors]);
     }
 }

@@ -165,6 +165,8 @@ class Profile extends PublicModule
                     //Confirmed?
                     if(Functions::getValueFromGlobals('confirm') == '1')
                     {
+                        if(!Functions::checkCSRFTokens())
+                            Template::getInstance()->printMessage('permission_denied');
                         //Time to say goodbye
                         Functions::unlink('members/' . $this->userData[1] . '.xbb');
                         Functions::unlink('members/' . $this->userData[1] . '.pm');
@@ -194,6 +196,8 @@ class Profile extends PublicModule
                 else
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_PROFILE_EDIT_PROFILE);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     //Check and update settings
                     if(($this->userData[3] = Functions::getValueFromGlobals('new_mail')) == '')
                         $this->errors[] = Language::getInstance()->getString('please_enter_your_mail');
@@ -296,7 +300,8 @@ class Profile extends PublicModule
             //Provide selectable templates and styles, if allowed
             if(Config::getInstance()->getCfgVal('select_tpls') == 1 || Config::getInstance()->getCfgVal('select_styles') == 1)
                 Template::getInstance()->assign('templates', Template::getInstance()->getAvailableTpls());
-            Template::getInstance()->assign('maxYearOfBirth', Functions::getMaxYearOfBirth());
+            Template::getInstance()->assign(['maxYearOfBirth' => Functions::getMaxYearOfBirth(),
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             PlugIns::getInstance()->callHook(PlugIns::HOOK_PROFILE_MY_PROFILE);
             break;
 
@@ -319,6 +324,8 @@ class Profile extends PublicModule
             PlugIns::getInstance()->callHook(PlugIns::HOOK_PROFILE_SEND_MAIL, $senderMail, $senderName, $subject, $message);
             if(Functions::getValueFromGlobals('send') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 //Check input
                 if(!Auth::getInstance()->isLoggedIn())
                 {
@@ -345,7 +352,8 @@ class Profile extends PublicModule
             Template::getInstance()->assign(['senderName' => $senderName,
                 'senderMail' => $senderMail,
                 'subject' => $subject,
-                'message' => $message]);
+                'message' => $message,
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
 
 //vCard

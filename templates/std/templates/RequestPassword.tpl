@@ -9,4 +9,5 @@
 </table>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('create_new_password')}" />{plugin_hook hook=PlugIns::HOOK_TPL_LOGIN_REQUEST_PASSWORD_BUTTONS}</p>
 <input type="hidden" name="send" value="1" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

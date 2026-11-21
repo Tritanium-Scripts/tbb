@@ -19,4 +19,5 @@
  <tr><td colspan="2" class="cellStd"><input type="checkbox" id="bewio" name="bewio" value="yes" />&nbsp;<label for="bewio" class="fontNorm">{Language::getInstance()->getString('hide_from_wiwo')}</label></td></tr>{/if}
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('login')}" />{plugin_hook hook=PlugIns::HOOK_TPL_LOGIN_BUTTONS}</p>
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

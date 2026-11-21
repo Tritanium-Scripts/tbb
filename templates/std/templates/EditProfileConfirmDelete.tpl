@@ -8,4 +8,5 @@
 <input type="hidden" name="change" value="1" />
 <input type="hidden" name="delete" value="1" />
 <input type="hidden" name="confirm" value="1" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

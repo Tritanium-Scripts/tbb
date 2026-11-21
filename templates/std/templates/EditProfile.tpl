@@ -146,4 +146,5 @@ function refreshGames()
 </table>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('change_profile')}" />{if Config::getInstance()->getCfgVal('delete_profiles') == 1 || Config::getInstance()->getCfgVal('delete_profiles') == 2 && $userData[5] < 1}&nbsp;&nbsp;<input type="submit" name="delete" value="{Language::getInstance()->getString('delete_account')}" />{/if}{plugin_hook hook=PlugIns::HOOK_TPL_PROFILE_EDIT_PROFILE_BUTTONS}</p>
 <input type="hidden" name="change" value="1" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

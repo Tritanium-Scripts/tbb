@@ -95,6 +95,8 @@ class Register extends PublicModule
                 Functions::trim(Functions::getValueFromGlobals('newuser_icq')),
                 htmlspecialchars(Functions::trim(Functions::nl2br(Functions::getValueFromGlobals('newuser_signatur', false))))]);
             PlugIns::getInstance()->callHook(PlugIns::HOOK_REGISTER_NEW_MEMBER, $newUser);
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             //A lot of checking...
             if(empty($newUser['nick']))
                 $this->errors[] = Language::getInstance()->getString('please_enter_an_user_name');
@@ -255,7 +257,8 @@ class Register extends PublicModule
             'maxYearOfBirth' => Functions::getMaxYearOfBirth(),
             'errors' => $this->errors,
             'rulesLink' => INDEXFILE . '?faction=regeln' . SID_AMPER,
-            'privacyPolicyLink' => $this->privacyPolicyLink]);
+            'privacyPolicyLink' => $this->privacyPolicyLink,
+            'csrfToken' => Auth::getInstance()->getCSRFToken()]);
     }
 }
 ?>
