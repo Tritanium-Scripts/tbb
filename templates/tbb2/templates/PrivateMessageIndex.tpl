@@ -17,11 +17,12 @@
   <td class="cellAlt"><span class="fontSmall">{$curPM[3]}</span></td>
   <td class="cellStd" style="text-align:center;"><span class="fontSmall">{$curPM[4]}</span></td>
 {plugin_hook hook=PlugIns::HOOK_TPL_PRIVATE_MESSAGE_PMS_TABLE_BODY}
-  <td class="cellAlt" style="text-align:center;"><span class="fontSmall"><a href="{$smarty.const.INDEXFILE}?faction=pm&amp;mode=kill&amp;pm_id={$curPM[0]}&amp;pmbox_id={$pmBoxID}{$urlSuffix}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/pm_delete.png" alt="{Language::getInstance()->getString('delete')}" style="vertical-align:middle;" /> {Language::getInstance()->getString('delete')}</a>{if !$isOutbox} <a href="{$smarty.const.INDEXFILE}?faction=pm&amp;pmbox_id={$pmBoxID}&amp;mode=reply&amp;pm_id={$curPM[0]}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/pm_reply.png" alt="{Language::getInstance()->getString('reply')}" style="vertical-align:middle;" /> {Language::getInstance()->getString('reply')}</a>{/if}</span></td>
+  <td class="cellAlt" style="text-align:center;"><span class="fontSmall"><a href="{$smarty.const.INDEXFILE}?faction=pm&amp;mode=kill&amp;pm_id={$curPM[0]}&amp;pmbox_id={$pmBoxID}{$urlSuffix}&amp;csrfToken={$csrfToken}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/pm_delete.png" alt="{Language::getInstance()->getString('delete')}" style="vertical-align:middle;" /> {Language::getInstance()->getString('delete')}</a>{if !$isOutbox} <a href="{$smarty.const.INDEXFILE}?faction=pm&amp;pmbox_id={$pmBoxID}&amp;mode=reply&amp;pm_id={$curPM[0]}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/pm_reply.png" alt="{Language::getInstance()->getString('reply')}" style="vertical-align:middle;" /> {Language::getInstance()->getString('reply')}</a>{/if}</span></td>
  </tr>
 {foreachelse}
  <tr><td class="cellStd" colspan="6" style="text-align:center;"><span class="fontNorm" style="font-weight:bold;">{Language::getInstance()->getString('no_messages_found')}</span></td></tr>
 {/foreach}
 </table>
-{if count($pms) > 0}<p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('delete_selected_pms')}" />{plugin_hook hook=PlugIns::HOOK_TPL_PRIVATE_MESSAGE_PMS_BUTTONS}</p>{/if}
+{if count($pms) > 0}<p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('delete_selected_pms')}" />{plugin_hook hook=PlugIns::HOOK_TPL_PRIVATE_MESSAGE_PMS_BUTTONS}</p>
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />{/if}
 </form>

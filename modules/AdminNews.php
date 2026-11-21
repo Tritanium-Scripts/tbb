@@ -54,6 +54,8 @@ class AdminNews extends PublicModule
         PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_NEWS);
         if(Functions::getValueFromGlobals('save') == 'yes')
         {
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             if(!empty($this->news))
             {
                 if($this->newsDuration != -1)
@@ -95,7 +97,8 @@ class AdminNews extends PublicModule
             'newsText' => htmlspecialchars($this->newsType == 1 ? Functions::br2nl($this->news[0]) : implode("\n", $this->news)),
             'newsPreview' => $this->newsType == 1 ? $newsPreview[0] : $newsPreview,
             //Show admin smilies
-            'isMod' => true]);
+            'isMod' => true,
+            'csrfToken' => Auth::getInstance()->getCSRFToken()]);
     }
 }
 ?>

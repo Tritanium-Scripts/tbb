@@ -15,7 +15,7 @@
   <td class="td1" style="text-align:center;"><span class="norm">{if $curRank@last}&infin;{else}{$curRank[3]}{/if}</span></td>
   <td class="td2" style="text-align:center;"><span class="norm">{$curRank[4]}</span></td>
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_RANK_RANKS_TABLE_BODY}
-  <td class="td1" style="text-align:center;"><span class="small"><a href="{$smarty.const.INDEXFILE}?faction=ad_rank&amp;mode=edit&amp;id={$curRank[0]}{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('edit')}</a> | <a href="{$smarty.const.INDEXFILE}?faction=ad_rank&amp;mode=kill&amp;id={$curRank[0]}{$smarty.const.SID_AMPER}" onclick="return confirm('{Language::getInstance()->getString('really_delete_this_rank')}');">{Language::getInstance()->getString('delete')}</a></span></td>
+  <td class="td1" style="text-align:center;"><span class="small"><a href="{$smarty.const.INDEXFILE}?faction=ad_rank&amp;mode=edit&amp;id={$curRank[0]}{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('edit')}</a> | <a href="{$smarty.const.INDEXFILE}?faction=ad_rank&amp;mode=kill&amp;id={$curRank[0]}&amp;csrfToken={$csrfToken}{$smarty.const.SID_AMPER}" onclick="return confirm('{Language::getInstance()->getString('really_delete_this_rank')}');">{Language::getInstance()->getString('delete')}</a></span></td>
  </tr>
 {/foreach}
 </table>

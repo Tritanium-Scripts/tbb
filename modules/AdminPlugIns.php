@@ -3,7 +3,7 @@
  * Manages plug-ins.
  *
  * @author Christoph Jahn <chris@tritanium-scripts.com>
- * @copyright Copyright (c) 2024 Tritanium Scripts
+ * @copyright Copyright (c) 2024-2026 Tritanium Scripts
  * @license http://creativecommons.org/licenses/by-nc-sa/3.0/ Creative Commons 3.0 by-nc-sa
  * @package TBB1
  */
@@ -37,6 +37,8 @@ class AdminPlugIns extends PublicModule
             case 'delete':
             $plugInFile = basename(Functions::getValueFromGlobals('plugIn'));
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_PLUG_INS_DELETE_PLUG_IN, $plugInFile);
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             if(PlugIns::getInstance()->deletePlugIn($plugInFile))
                 Logger::getInstance()->log('%s deleted plug-in ' . $plugInFile, Logger::LOG_ACP_ACTION);
             else
@@ -53,7 +55,8 @@ class AdminPlugIns extends PublicModule
                     'version' => $curPlugIn->getVersion(),
                     'minVersion' => $curPlugIn->getMinVersion()];
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_PLUG_INS_SHOW_PLUG_IN, $plugIns);
-            Template::getInstance()->assign('plugIns', $plugIns);
+            Template::getInstance()->assign(['plugIns' => $plugIns,
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
         }
         Template::getInstance()->printPage('AdminPlugIns');

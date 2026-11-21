@@ -10,6 +10,7 @@
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_USER_FORM_END}
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('member_search')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="reset" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_USER_BUTTONS}</p>
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>
 
 <table class="tableStd" cellpadding="{Config::getInstance()->getCfgVal('tpadding')}" cellspacing="{Config::getInstance()->getCfgVal('tspacing')}" style="width:100%;">

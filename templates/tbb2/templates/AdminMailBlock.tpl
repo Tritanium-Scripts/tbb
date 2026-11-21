@@ -26,7 +26,7 @@
   <td class="cellStd" style="border:none; text-align:left;"><span class="fontNorm">{$curMailBlock[3]}</span></td>
   <td class="cellAlt"><span class="fontNorm">{$curMailBlock[4]}</span></td>
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_MAIL_BLOCK_BLOCKS_TABLE_BODY}
-  <td class="cellStd" style="text-align:center;"><span class="fontSmall"><a href="{$smarty.const.INDEXFILE}?faction=adminMailBlock&amp;mode=kill&amp;id={$curMailBlock[0]}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/email_delete.png" alt="{Language::getInstance()->getString('delete')}" style="vertical-align:middle;" /> {Language::getInstance()->getString('delete')}</a></span></td>
+  <td class="cellStd" style="text-align:center;"><span class="fontSmall"><a href="{$smarty.const.INDEXFILE}?faction=adminMailBlock&amp;mode=kill&amp;id={$curMailBlock[0]}&amp;csrfToken={$csrfToken}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/email_delete.png" alt="{Language::getInstance()->getString('delete')}" style="vertical-align:middle;" /> {Language::getInstance()->getString('delete')}</a></span></td>
  </tr>
 {foreachelse}
  <tr><td class="cellStd" colspan="7" style="text-align:center;"><span class="fontNorm" style="font-weight:bold;">{Language::getInstance()->getString('no_mail_blocks_available')}</span></td></tr>

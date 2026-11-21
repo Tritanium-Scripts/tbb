@@ -23,4 +23,5 @@
 <input type="hidden" name="move" value="yes" />
 <input type="hidden" name="topic_id" value="{$topicID}" />
 <input type="hidden" name="mode" value="move" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

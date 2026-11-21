@@ -23,6 +23,7 @@
   <td class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('vote')}" />{plugin_hook hook=PlugIns::HOOK_TPL_FORUM_VIEW_TOPIC_POLL_BUTTONS}</td>{/if}
  </tr>
 </table>
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form><br />{/if}
 
 <!-- Posts -->
@@ -124,8 +125,8 @@
    <a href="{$smarty.const.INDEXFILE}?faction=topic&amp;mode=killTopic&amp;forum_id={$forumID}&amp;topic_id={$topicID}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/cross.png" alt="{Language::getInstance()->getString('delete_topic', 'Posting')}" title="{Language::getInstance()->getString('delete_topic')}" /></a>
    <a href="{$smarty.const.INDEXFILE}?faction=topic&amp;mode={if $isOpen}close&amp;forum_id={$forumID}&amp;topic_id={$topicID}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/lock.png" alt="{Language::getInstance()->getString('close_topic')}" title="{Language::getInstance()->getString('close_topic')}" />{else}open&amp;forum_id={$forumID}&amp;topic_id={$topicID}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/lock_open.png" alt="{Language::getInstance()->getString('open_topic')}" title="{Language::getInstance()->getString('open_topic')}" />{/if}</a>
    <a href="{$smarty.const.INDEXFILE}?faction=topic&amp;mode=move&amp;forum_id={$forumID}&amp;topic_id={$topicID}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/movetopic.gif" alt="{Language::getInstance()->getString('move_topic')}" title="{Language::getInstance()->getString('move_topic')}" /></a>{if $isSticky}
-   <a href="{$smarty.const.INDEXFILE}?faction=topic&amp;mode=unpin&amp;forum_id={$forumID}&amp;topic_id={$topicID}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/error_delete.png" alt="unpin" title="unpin" /></a>{else}
-   <a href="{$smarty.const.INDEXFILE}?faction=topic&amp;mode=pin&amp;forum_id={$forumID}&amp;topic_id={$topicID}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/error_add.png" alt="pin" title="pin" /></a>{/if}</span>
+   <a href="{$smarty.const.INDEXFILE}?faction=topic&amp;mode=unpin&amp;forum_id={$forumID}&amp;topic_id={$topicID}&amp;csrfToken={$csrfToken}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/error_delete.png" alt="unpin" title="unpin" /></a>{else}
+   <a href="{$smarty.const.INDEXFILE}?faction=topic&amp;mode=pin&amp;forum_id={$forumID}&amp;topic_id={$topicID}&amp;csrfToken={$csrfToken}{$smarty.const.SID_AMPER}"><img src="{Template::getInstance()->getTplDir()}images/icons/error_add.png" alt="pin" title="pin" /></a>{/if}</span>
   </td>
  </tr>
 </table>{/if}

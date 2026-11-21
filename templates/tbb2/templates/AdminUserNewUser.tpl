@@ -36,5 +36,6 @@
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_USER_NEW_USER_FORM_END}
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('add_new_member')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="reset" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_USER_NEW_USER_BUTTONS}</p>
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>
 {include file='AdminMenuTail.tpl'}

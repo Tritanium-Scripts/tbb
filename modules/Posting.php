@@ -156,6 +156,8 @@ class Posting extends PublicModule
             if(!Functions::checkUserAccess($this->forum[0], 0))
                 Template::getInstance()->printMessage(Auth::getInstance()->isLoggedIn() ? 'permission_denied' : 'login_only', INDEXFILE . '?faction=register' . SID_AMPER, INDEXFILE . '?faction=login' . SID_AMPER);
             PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_SUBSCRIBE_TOPIC);
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             if($this->topic[4] == '0' && Auth::getInstance()->getUserID() == $this->topic[2])
                 $this->topic[4] = '1';
             elseif(!in_array(Auth::getInstance()->getUserID(), $subscribedUserIDs = Functions::explodeByComma($this->topic[8])) && Auth::getInstance()->getUserID() != $this->topic[2])
@@ -176,6 +178,8 @@ class Posting extends PublicModule
             if(!Functions::checkUserAccess($this->forum[0], 0))
                 Template::getInstance()->printMessage(Auth::getInstance()->isLoggedIn() ? 'permission_denied' : 'login_only', INDEXFILE . '?faction=register' . SID_AMPER, INDEXFILE . '?faction=login' . SID_AMPER);
             PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_UNSUBSCRIBE_TOPIC);
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             if($this->topic[4] == '1' && Auth::getInstance()->getUserID() == $this->topic[2])
                 $this->topic[4] = '0';
             elseif(in_array(Auth::getInstance()->getUserID(), $subscribedUserIDs = Functions::explodeByComma($this->topic[8])) && Auth::getInstance()->getUserID() != $this->topic[2])
@@ -213,6 +217,8 @@ class Posting extends PublicModule
             //...or final save...
             elseif($this->mode == 'save')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(!Auth::getInstance()->isLoggedIn() && empty($this->newReply['nick']) && Config::getInstance()->getCfgVal('nli_must_enter_name') == 1)
                     $this->errors[] = Language::getInstance()->getString('please_enter_your_user_name');
                 if(empty($this->newReply['post']))
@@ -306,6 +312,8 @@ class Posting extends PublicModule
                 //Confirmed?
                 if(Functions::getValueFromGlobals('kill') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     $size = count($this->topicFile);
                     //Before doing any updates, check if deleted post was the only one left
                     if($size == 1)
@@ -364,6 +372,8 @@ class Posting extends PublicModule
                 //Update post
                 if(Functions::getValueFromGlobals('update') == 'true')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     //Look up post to edit
                     foreach($this->topicFile as &$curPost)
                     {
@@ -434,6 +444,8 @@ class Posting extends PublicModule
                 //Confirmed?
                 if(Functions::getValueFromGlobals('kill') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     //Topic was poll?
                     if($this->topic[7] != '')
                     {
@@ -472,6 +484,8 @@ class Posting extends PublicModule
                 if(Functions::getValueFromGlobals('close') == 'yes')
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_CLOSE_TOPIC);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     $this->topic[0] = 2;
                     Functions::file_put_contents('foren/' . $this->forum[0] . '-' . $this->topicID . '.xbb', Functions::implodeByTab($this->topic) . "\n" . implode("\n", array_map(['Functions', 'implodeByTab'], $this->topicFile)));
                     Logger::getInstance()->log('%s closed topic (' . $this->forum[0] . ',' . $this->topicID . ')', Logger::LOG_EDIT_POSTING);
@@ -486,6 +500,8 @@ class Posting extends PublicModule
                 if(Functions::getValueFromGlobals('open') == 'yes')
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_OPEN_TOPIC);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     $this->topic[0] = 1;
                     Functions::file_put_contents('foren/' . $this->forum[0] . '-' . $this->topicID . '.xbb', Functions::implodeByTab($this->topic) . "\n" . implode("\n", array_map(['Functions', 'implodeByTab'], $this->topicFile)));
                     Logger::getInstance()->log('%s opened topic (' . $this->forum[0] . ',' . $this->topicID . ')', Logger::LOG_EDIT_POSTING);
@@ -504,6 +520,8 @@ class Posting extends PublicModule
                     $isLinked = Functions::getValueFromGlobals('isLinked') == 'true';
                     $isNewest = Functions::getValueFromGlobals('isNewest') == 'true';
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_MOVE_TOPIC, $targetForumID, $isLinked, $isNewest);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if($targetForumID == 0)
                         $this->errors[] = Language::getInstance()->getString('please_select_a_forum');
                     elseif(!Functions::file_exists('foren/' . $targetForumID . '-threads.xbb'))
@@ -597,6 +615,8 @@ class Posting extends PublicModule
                 if(!in_array($this->topicID, $stickyFile))
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_PIN_TOPIC);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     $stickyFile[] = $this->topicID;
                     Functions::file_put_contents('foren/' . $this->forum[0] . '-sticker.xbb', implode("\n", $stickyFile));
                     Logger::getInstance()->log('%s pinned topic (' . $this->forum[0] . ',' . $this->topicID . ')', Logger::LOG_EDIT_POSTING);
@@ -613,6 +633,8 @@ class Posting extends PublicModule
                 if(($key = array_search($this->topicID, $stickyFile)) !== false)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_UNPIN_TOPIC);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     unset($stickyFile[$key]);
                     Functions::file_put_contents('foren/' . $this->forum[0] . '-sticker.xbb', implode("\n", $stickyFile));
                     Logger::getInstance()->log('%s unpinned topic (' . $this->forum[0] . ',' . $this->topicID . ')', Logger::LOG_EDIT_POSTING);
@@ -651,6 +673,8 @@ class Posting extends PublicModule
                     if(Functions::getValueFromGlobals('open') != '' && $poll[0] > '2')
                     {
                         PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_OPEN_POLL);
+                        if(!Functions::checkCSRFTokens())
+                            Template::getInstance()->printMessage('permission_denied');
                         if($poll[0] == '3')
                             $poll[0] = 1;
                         elseif($poll[0] == '4')
@@ -664,6 +688,8 @@ class Posting extends PublicModule
                     elseif(Functions::getValueFromGlobals('close') != '' && $poll[0] < '3')
                     {
                         PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_CLOSE_POLL);
+                        if(!Functions::checkCSRFTokens())
+                            Template::getInstance()->printMessage('permission_denied');
                         if($poll[0] == '1')
                             $poll[0] = 3;
                         elseif($poll[0] == '2')
@@ -678,6 +704,8 @@ class Posting extends PublicModule
                     {
                         $choices = Functions::getValueFromGlobals('poll_choice');
                         PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_EDIT_POLL, $choices);
+                        if(!Functions::checkCSRFTokens())
+                            Template::getInstance()->printMessage('permission_denied');
                         foreach($pollFile as &$curPollOption)
                         {
                             //Update each found option if it's not empty
@@ -714,6 +742,8 @@ class Posting extends PublicModule
                 elseif(empty($voteID))
                     Template::getInstance()->printMessage('choose_choice');
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_VOTE_POLL, $voteID);
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 //Do voting
                 foreach($pollFile as &$curPollOption)
                     if($curPollOption[0] == $voteID)
@@ -755,6 +785,8 @@ class Posting extends PublicModule
                     $blockPeriod = intval(Functions::getValueFromGlobals('spdauer'));
                     $entireBoard = Functions::getValueFromGlobals('foren') == 'ja';
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_POSTING_BLOCK_IP, $post, $blockPeriod, $entireBoard);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if(($blockPeriod != 60 && $blockPeriod != 120 && $blockPeriod != 300 && $blockPeriod != 1440 && $blockPeriod != -1) || ($entireBoard && !Auth::getInstance()->isAdmin()))
                         $this->errors[] = Language::getInstance()->getString('only_admins_text');
                     else
@@ -777,6 +809,7 @@ class Posting extends PublicModule
             'forum' => ['forumID' => $this->forum[0],
                 'isBBCode' => $this->forum[7][0] == '1',
                 'isXHTML' => $this->forum[7][1] == '1'],
+            'csrfToken' => Auth::getInstance()->getCSRFToken(),
             'errors' => $this->errors],
             //Always append IDs + page to WIO location. WIO will not parse them in inapplicable mode.
             null , ',' . $this->forum[0] . ',' . $this->topicID . ',' . $this->postID . ',' . $this->page);

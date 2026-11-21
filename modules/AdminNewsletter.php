@@ -105,6 +105,8 @@ class AdminNewsletter extends PublicModule
                 //Sending done
                 $this->checkTime(false);
             }
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             //Prepare sending
             $recipient = intval(Functions::getValueFromGlobals('target'));
             $recipients = [];
@@ -166,7 +168,8 @@ class AdminNewsletter extends PublicModule
                 'dispatch' => intval(Functions::getValueFromGlobals('sendmethod')),
                 'subject' => htmlspecialchars(Functions::trim(Functions::getValueFromGlobals('betreff'))),
                 'message' => htmlspecialchars(Functions::trim(Functions::getValueFromGlobals('newsletter', false))),
-                'isArchived' => Functions::getValueFromGlobals('isArchived') == 'true']);
+                'isArchived' => Functions::getValueFromGlobals('isArchived') == 'true',
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
         }
         Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'ad_newsletter'));

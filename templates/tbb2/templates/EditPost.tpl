@@ -38,4 +38,5 @@
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('edit_post')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="reset" />{plugin_hook hook=PlugIns::HOOK_TPL_POSTING_EDIT_POST_BUTTONS}</p>
 <input type="hidden" name="update" value="true" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

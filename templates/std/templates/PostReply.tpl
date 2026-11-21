@@ -42,6 +42,7 @@
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('post_new_reply')}" />&nbsp;&nbsp;&nbsp;<input type="submit" name="preview" value="{Language::getInstance()->getString('preview')}" style="font-weight:bold;" />{plugin_hook hook=PlugIns::HOOK_TPL_POSTING_NEW_REPLY_BUTTONS}</p>
 <input type="hidden" name="topic_id" value="{$topicID}" />
 <input type="hidden" name="forum_id" value="{$forum.forumID}" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>
 
 <table class="tbl" cellpadding="{Config::getInstance()->getCfgVal('tpadding')}" cellspacing="{Config::getInstance()->getCfgVal('tspacing')}" style="width:{Config::getInstance()->getCfgVal('twidth')}; margin:auto;">

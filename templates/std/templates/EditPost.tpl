@@ -35,4 +35,5 @@
 </table>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('edit_post')}" />{plugin_hook hook=PlugIns::HOOK_TPL_POSTING_EDIT_POST_BUTTONS}</p>
 <input type="hidden" name="update" value="true" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

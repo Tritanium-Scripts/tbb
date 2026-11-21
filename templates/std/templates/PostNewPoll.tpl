@@ -122,4 +122,5 @@ if(rowsCounter == 0)
 </script>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('post_new_poll')}" />&nbsp;&nbsp;&nbsp;<input type="submit" name="preview" value="{Language::getInstance()->getString('preview')}" style="font-weight:bold;" />{plugin_hook hook=PlugIns::HOOK_TPL_POST_NEW_POLL_BUTTONS}</p>
 <input type="hidden" name="save" value="yes" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

@@ -41,4 +41,5 @@
 </table>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('edit_user')}" />&nbsp;&nbsp;&nbsp;<input type="submit" name="kill" value="{Language::getInstance()->getString('delete_user')}" onclick="return confirm('{Language::getInstance()->getString('really_delete_this_user')}')" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_USER_EDIT_USER_BUTTONS}</p>
 <input type="hidden" name="id" value="{$editUser[1]}" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

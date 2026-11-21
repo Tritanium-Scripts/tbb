@@ -12,4 +12,5 @@
 <input type="hidden" name="use_upbcode" value="{$newPM[6]}" />
 <input type="hidden" name="storeToOutbox" value="{if $storeToOutbox}true{/if}" />
 <input type="hidden" name="pmbox_id" value="{$pmBoxID}" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

@@ -3,7 +3,7 @@
  * Manages and tests templates, styles and their configuration.
  *
  * @author Christoph Jahn <chris@tritanium-scripts.com>
- * @copyright Copyright (c) 2010-2024 Tritanium Scripts
+ * @copyright Copyright (c) 2010-2026 Tritanium Scripts
  * @license http://creativecommons.org/licenses/by-nc-sa/3.0/ Creative Commons 3.0 by-nc-sa
  * @package TBB1
  */
@@ -20,6 +20,9 @@ class AdminTemplate extends PublicModule
         Functions::accessAdminPanel();
         NavBar::getInstance()->addElement(Language::getInstance()->getString('manage_templates'), INDEXFILE . '?faction=adminTemplate' . SID_AMPER);
         if(Functions::getValueFromGlobals('update') == 'true')
+        {
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             if(Functions::getValueFromGlobals('testInstall') != '')
             {
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_TEMPLATE_TEST_TEMPLATE);
@@ -38,10 +41,12 @@ class AdminTemplate extends PublicModule
                 Logger::getInstance()->log('%s updated template config', Logger::LOG_ACP_ACTION);
                 Template::getInstance()->printMessage('template_configuration_updated');
             }
+        }
         PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_TEMPLATE_SHOW_TEMPLATES);
         Template::getInstance()->printPage('AdminTemplate', ['templates' => Template::getInstance()->getAvailableTpls(),
             'defaultTplID' => Config::getInstance()->getCfgVal('default_tpl'),
-            'defaultStyle' => basename(Config::getInstance()->getCfgVal('css_file'))]);
+            'defaultStyle' => basename(Config::getInstance()->getCfgVal('css_file')),
+            'csrfToken' => Auth::getInstance()->getCSRFToken()]);
     }
 }
 ?>

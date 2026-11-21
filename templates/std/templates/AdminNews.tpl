@@ -43,4 +43,5 @@
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_NEWS_FORM_END}
 </table>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('edit_forum_news')}" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_NEWS_BUTTONS}</p>
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

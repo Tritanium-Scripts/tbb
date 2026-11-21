@@ -198,6 +198,8 @@ class PrivateMessage extends PublicModule
                     //Confirmed?
                     if(Functions::getValueFromGlobals('check') == 'yes')
                     {
+                        if(!Functions::checkCSRFTokens())
+                            Template::getInstance()->printMessage('permission_denied');
                         $newPM[2] = Functions::nl2br($newPM[2]);
                         $newPM[4] = gmdate('YmdHis');
                         //Detect new PM ID
@@ -247,7 +249,8 @@ class PrivateMessage extends PublicModule
                 'recipient' => $recipientID,
                 'errors' => $errors,
                 'isMod' => Auth::getInstance()->isAdmin() || Auth::getInstance()->isMod(), //Needed for smilies
-                'storeToOutbox' => $storeToOutbox]);
+                'storeToOutbox' => $storeToOutbox,
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
 
 //PrivateMessageConfirmDelete
@@ -281,6 +284,8 @@ class PrivateMessage extends PublicModule
                 $toDelete = array_keys($toDelete != '' ? $toDelete : []);
             }
             PlugIns::getInstance()->callHook(PlugIns::HOOK_PRIVATE_MESSAGE_DELETE_PMS, $toDelete);
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             if(!empty($toDelete))
             {
                 $size = count($pms = $this->getPMs($this->boxType));
@@ -313,7 +318,8 @@ class PrivateMessage extends PublicModule
         Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__), ['pmBoxID' => $this->pmBoxID,
             'pmID' => $this->pmID,
             'isOutbox' => $this->isOutbox,
-            'urlSuffix' => $this->urlSuffix]);
+            'urlSuffix' => $this->urlSuffix,
+            'csrfToken' => Auth::getInstance()->getCSRFToken()]);
     }
 
     /**

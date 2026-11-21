@@ -132,8 +132,8 @@ class AdminIP extends PublicModule
             Template::getInstance()->assign('ipBlocks', $this->ipBlocks);
             break;
         }
-        Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'ad_ip'), ['errors' => $this->errors,
-            'csrfToken' => Auth::getInstance()->getCSRFToken()]);
+        Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'ad_ip'), ['csrfToken' => Auth::getInstance()->getCSRFToken(),
+            'errors' => $this->errors]);
     }
 }
 ?>

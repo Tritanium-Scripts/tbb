@@ -31,5 +31,6 @@
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('update_template_configuration')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="submit" name="testInstall" value="{Language::getInstance()->getString('test_template_installation')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="reset" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_TEMPLATE_TEMPLATES_BUTTONS}</p>
 <input type="hidden" name="update" value="true" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>
 {include file='AdminMenuTail.tpl'}

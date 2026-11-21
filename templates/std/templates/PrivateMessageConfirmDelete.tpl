@@ -7,4 +7,5 @@
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('delete_pm')}" />{plugin_hook hook=PlugIns::HOOK_TPL_PRIVATE_MESSAGE_DELETE_PM_BUTTONS}</p>
 <input type="hidden" name="pmbox_id" value="{$pmBoxID}" />
 <input type="hidden" name="pm_id" value="{$pmID}" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

@@ -3,7 +3,7 @@
  * Manages blocking of email addresses.
  *
  * @author Christoph Jahn <chris@tritanium-scripts.com>
- * @copyright Copyright (c) 2024 Tritanium Scripts
+ * @copyright Copyright (c) 2024-2026 Tritanium Scripts
  * @license http://creativecommons.org/licenses/by-nc-sa/3.0/ Creative Commons 3.0 by-nc-sa
  * @package TBB1
  */
@@ -66,6 +66,8 @@ class AdminMailBlock extends PublicModule
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_MAIL_BLOCK_NEW_BLOCK, $newMailAddressLocalPart, $newMailAddressSld, $newMailAddressTld, $newBlockPeriod);
             if(Functions::getValueFromGlobals('create') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(empty($newMailAddressLocalPart) && empty($newMailAddressSld) && empty($newMailAddressTld))
                     $this->errors[] = Language::getInstance()->getString('please_enter_a_mail_part');
                 else if(empty($newMailAddressTld) || !Functions::isValidMail(($newMailAddressLocalPart ?: 'a') . '@' . ($newMailAddressSld ?: 'a') . '.' . $newMailAddressTld))
@@ -94,6 +96,8 @@ class AdminMailBlock extends PublicModule
             if(($key = array_search($this->mailBlockId, array_map('current', $this->mailBlocks))) === false)
                 Template::getInstance()->printMessage('mail_block_not_found');
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_MAIL_BLOCK_DELETE_BLOCK, $key);
+            if(!Functions::checkCSRFTokens())
+                Template::getInstance()->printMessage('permission_denied');
             //Delete it
             unset($this->mailBlocks[$key]);
             if(empty($this->mailBlocks))
@@ -124,7 +128,8 @@ class AdminMailBlock extends PublicModule
             Template::getInstance()->assign('mailBlocks', $this->mailBlocks);
             break;
         }
-        Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'adminMailBlock'), ['errors' => $this->errors]);
+        Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'adminMailBlock'), ['csrfToken' => Auth::getInstance()->getCSRFToken(),
+            'errors' => $this->errors]);
     }
 }
 ?>

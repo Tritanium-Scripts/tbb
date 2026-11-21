@@ -30,4 +30,5 @@
 </table>
 <p style="text-align:center;"><input type="submit" value="{Language::getInstance()->getString('update_template_configuration')}" />&nbsp;&nbsp;&nbsp;<input type="submit" name="testInstall" value="{Language::getInstance()->getString('test_template_installation')}" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_TEMPLATE_TEMPLATES_BUTTONS}</p>
 <input type="hidden" name="update" value="true" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

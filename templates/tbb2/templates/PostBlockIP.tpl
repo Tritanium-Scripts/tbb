@@ -25,4 +25,5 @@
 <input type="hidden" name="topic_id" value="{$topicID}" />
 <input type="hidden" name="post_id" value="{$postID}" />
 <input type="hidden" name="sperren" value="yes" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

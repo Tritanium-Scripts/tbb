@@ -82,6 +82,8 @@ class AdminRank extends PublicModule
             $found = false;
             if(Functions::getValueFromGlobals('save') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(empty($this->rankName))
                     $this->errors[] = Language::getInstance()->getString('please_enter_a_rank_name');
                 if(($this->requiredPosts = intval($this->requiredPosts)) < 0)
@@ -120,6 +122,7 @@ class AdminRank extends PublicModule
                 'rankName' => $this->rankName,
                 'requiredPosts' => $this->requiredPosts,
                 'stars' => $this->stars,
+                'csrfToken' => Auth::getInstance()->getCSRFToken(),
                 'errors' => $this->errors]);
             break;
 
@@ -129,6 +132,8 @@ class AdminRank extends PublicModule
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_RANK_NEW_RANK);
             if(Functions::getValueFromGlobals('save') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(empty($this->rankName))
                     $this->errors[] = Language::getInstance()->getString('please_enter_a_rank_name');
                 if(($this->requiredPosts = intval($this->requiredPosts)) < 0)
@@ -151,6 +156,7 @@ class AdminRank extends PublicModule
             Template::getInstance()->assign(['rankName' => $this->rankName,
                 'requiredPosts' => $this->requiredPosts,
                 'stars' => $this->stars,
+                'csrfToken' => Auth::getInstance()->getCSRFToken(),
                 'errors' => $this->errors]);
             break;
 
@@ -160,6 +166,8 @@ class AdminRank extends PublicModule
                 if($curRank[0] == $rankID)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_RANK_DELETE_RANK, $rankID);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     unset($this->ranks[$curKey]);
                     //At least one rank is required
                     if(empty($this->ranks))
@@ -176,7 +184,8 @@ class AdminRank extends PublicModule
 //AdminRankIndex
             default:
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_RANK_SHOW_RANKS);
-            Template::getInstance()->assign('ranks', $this->ranks);
+            Template::getInstance()->assign(['ranks' => $this->ranks,
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
         }
         Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'ad_rank'));

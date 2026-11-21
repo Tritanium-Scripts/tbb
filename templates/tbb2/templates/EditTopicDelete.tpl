@@ -6,4 +6,5 @@
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('delete_topic')}" />{plugin_hook hook=PlugIns::HOOK_TPL_POSTING_DELETE_TOPIC_BUTTONS}</p>
 <input type="hidden" name="kill" value="yes" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

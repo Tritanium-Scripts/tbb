@@ -65,6 +65,8 @@ class AdminUser extends PublicModule
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_USER_NEW_USER, $newUser, $groups);
             if(Functions::getValueFromGlobals('create') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 $newUser['nick'] = htmlspecialchars(Functions::trim($newUser['nick']));
                 $sendRegMail = $newUser['send_reg'] = isset($newUser['send_reg']);
                 //Check nick name
@@ -162,6 +164,8 @@ class AdminUser extends PublicModule
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_USER_EDIT_USER, $editUser);
             if(Functions::getValueFromGlobals('edit') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 //Delete user?
                 if(Functions::getValueFromGlobals('kill') != '')
                 {
@@ -245,6 +249,8 @@ class AdminUser extends PublicModule
             $results = [];
             if(Functions::getValueFromGlobals('search') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(empty($searchFor))
                     $this->errors[] = Language::getInstance()->getString('please_enter_a_search_term');
                 else
@@ -284,7 +290,8 @@ class AdminUser extends PublicModule
                 'searchFor' => $searchFor]);
             break;
         }
-        Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'ad_user'), ['errors' => $this->errors]);
+        Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'ad_user'), ['csrfToken' => Auth::getInstance()->getCSRFToken(),
+            'errors' => $this->errors]);
     }
 }
 ?>

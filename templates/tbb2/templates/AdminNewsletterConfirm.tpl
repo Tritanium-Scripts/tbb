@@ -32,4 +32,5 @@
 <input type="hidden" name="betreff" value="{$subject}" />
 <input type="hidden" name="newsletter" value="{$message}" />
 <input type="hidden" name="isArchived" value="{if $isArchived}true{else}false{/if}" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>

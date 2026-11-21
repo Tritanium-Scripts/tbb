@@ -20,5 +20,6 @@
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('add_new_mail_block')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="reset" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_MAIL_BLOCK_NEW_BLOCK_BUTTONS}</p>
 <input type="hidden" name="mode" value="new" />
 <input type="hidden" name="create" value="yes" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>
 {include file='AdminMenuTail.tpl'}

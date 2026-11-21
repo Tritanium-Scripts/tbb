@@ -42,5 +42,6 @@
 </table>
 <p class="cellButtons"><input class="formBButton" type="submit" value="{Language::getInstance()->getString('edit_user')}" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="submit" name="kill" value="{Language::getInstance()->getString('delete_user')}" onclick="return confirm('{Language::getInstance()->getString('really_delete_this_user')}')" />&nbsp;&nbsp;&nbsp;<input class="formButton" type="reset" />{plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_USER_EDIT_USER_BUTTONS}</p>
 <input type="hidden" name="id" value="{$editUser[1]}" />
+<input type="hidden" name="csrfToken" value="{$csrfToken}" />
 </form>
 {include file='AdminMenuTail.tpl'}

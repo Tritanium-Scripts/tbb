@@ -24,7 +24,7 @@
   <td class="td1" style="text-align:left;"><span class="norm">{$curMailBlock[3]}</span></td>
   <td class="td2"><span class="norm">{$curMailBlock[4]}</span></td>
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_MAIL_BLOCK_BLOCKS_TABLE_BODY}
-  <td class="td1" style="text-align:center;"><span class="norm"><a class="norm" href="{$smarty.const.INDEXFILE}?faction=adminMailBlock&amp;mode=kill&amp;id={$curMailBlock[0]}{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('delete')}</a></span></td>
+  <td class="td1" style="text-align:center;"><span class="norm"><a class="norm" href="{$smarty.const.INDEXFILE}?faction=adminMailBlock&amp;mode=kill&amp;id={$curMailBlock[0]}&amp;csrfToken={$csrfToken}{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('delete')}</a></span></td>
  </tr>
 {foreachelse}
  <tr><td class="td1" colspan="7" style="text-align:center;"><span class="norm" style="font-weight:bold;">{Language::getInstance()->getString('no_mail_blocks_available')}</span></td></tr>

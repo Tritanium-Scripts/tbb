@@ -114,6 +114,8 @@ class AdminSmiley extends PublicModule
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_ADD_SMILEY, $newAddress, $newSynonym);
                 if(Functions::getValueFromGlobals('save') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if(empty($newAddress))
                         $this->errors[] = Language::getInstance()->getString('please_enter_an_address');
                     if(empty($newSynonym))
@@ -136,6 +138,8 @@ class AdminSmiley extends PublicModule
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_ADD_TOPIC_SMILEY, $newAddress, $newSynonym);
                 if(Functions::getValueFromGlobals('save') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if(empty($newAddress))
                         $this->errors[] = Language::getInstance()->getString('please_enter_an_address');
                     else
@@ -154,6 +158,8 @@ class AdminSmiley extends PublicModule
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_ADD_ADMIN_SMILEY, $newAddress, $newSynonym);
                 if(Functions::getValueFromGlobals('save') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if(empty($newAddress))
                         $this->errors[] = Language::getInstance()->getString('please_enter_an_address');
                     if(empty($newSynonym))
@@ -175,7 +181,8 @@ class AdminSmiley extends PublicModule
             }
             Template::getInstance()->assign(['newAddress' => $newAddress,
                 'newSynonym' => $newSynonym,
-                'smileyType' => $this->smileyType]);
+                'smileyType' => $this->smileyType,
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
 
 //AdminSmileyEditSmiley
@@ -193,6 +200,8 @@ class AdminSmiley extends PublicModule
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_EDIT_SMILEY, $key, $editAddress, $editSynonym);
                 if(Functions::getValueFromGlobals('save') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if(empty($editAddress))
                         $this->errors[] = Language::getInstance()->getString('please_enter_an_address');
                     if(empty($editSynonym))
@@ -223,6 +232,8 @@ class AdminSmiley extends PublicModule
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_EDIT_TOPIC_SMILEY, $key, $editAddress, $editSynonym);
                 if(Functions::getValueFromGlobals('save') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if(empty($editAddress))
                         $this->errors[] = Language::getInstance()->getString('please_enter_an_address');
                     else
@@ -245,6 +256,8 @@ class AdminSmiley extends PublicModule
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_EDIT_ADMIN_SMILEY, $key, $editAddress, $editSynonym);
                 if(Functions::getValueFromGlobals('save') == 'yes')
                 {
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     if(empty($editAddress))
                         $this->errors[] = Language::getInstance()->getString('please_enter_an_address');
                     if(empty($editSynonym))
@@ -271,7 +284,8 @@ class AdminSmiley extends PublicModule
             Template::getInstance()->assign(['smileyID' => $this->smileyID,
                 'editAddress' => $editAddress,
                 'editSynonym' => $editSynonym,
-                'smileyType' => $this->smileyType]);
+                'smileyType' => $this->smileyType,
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
 
             case 'kill':
@@ -284,6 +298,8 @@ class AdminSmiley extends PublicModule
                 if(($key = array_search($this->smileyID, array_map('current', $this->smilies))) === false)
                     Template::getInstance()->printMessage('smiley_not_found');
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_DELETE_SMILEY, $key);
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 unset($this->smilies[$key]);
                 Functions::file_put_contents('vars/smilies.var', empty($this->smilies) ? '' : implode("\n", array_map(['Functions', 'implodeByTab'], $this->smilies)) . "\n");
                 if(file_exists('cache/BBCode.cache.php'))
@@ -298,6 +314,8 @@ class AdminSmiley extends PublicModule
                 if(($key = array_search($this->smileyID, array_map('current', $this->tSmilies))) === false)
                     Template::getInstance()->printMessage('smiley_not_found');
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_DELETE_TOPIC_SMILEY, $key);
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 unset($this->tSmilies[$key]);
                 Functions::file_put_contents('vars/tsmilies.var', empty($this->tSmilies) ? '' : implode("\n", array_map(['Functions', 'implodeByTab'], $this->tSmilies)) . "\n");
                 Logger::getInstance()->log('%s deleted post icon (ID: ' . $this->smileyID . ')', Logger::LOG_ACP_ACTION);
@@ -310,6 +328,8 @@ class AdminSmiley extends PublicModule
                 if(($key = array_search($this->smileyID, array_map('current', $this->aSmilies))) === false)
                     Template::getInstance()->printMessage('smiley_not_found');
                 PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_DELETE_ADMIN_SMILEY, $key);
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 unset($this->aSmilies[$key]);
                 Functions::file_put_contents('vars/adminsmilies.var', empty($this->aSmilies) ? '' : implode("\n", array_map(['Functions', 'implodeByTab'], $this->aSmilies)) . "\n");
                 if(file_exists('cache/BBCode.cache.php'))
@@ -332,6 +352,8 @@ class AdminSmiley extends PublicModule
                 if($key != 0)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_MOVE_SMILEY_UP, $key);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     list($this->smilies[$key], $this->smilies[$key-1]) = [$this->smilies[$key-1], $this->smilies[$key]];
                     Functions::file_put_contents('vars/smilies.var', implode("\n", array_map(['Functions', 'implodeByTab'], $this->smilies)) . "\n");
                     if(file_exists('cache/BBCode.cache.php'))
@@ -345,6 +367,8 @@ class AdminSmiley extends PublicModule
                 if($key != 0)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_MOVE_TOPIC_SMILEY_UP, $key);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     list($this->tSmilies[$key], $this->tSmilies[$key-1]) = [$this->tSmilies[$key-1], $this->tSmilies[$key]];
                     Functions::file_put_contents('vars/tsmilies.var', implode("\n", array_map(['Functions', 'implodeByTab'], $this->tSmilies)) . "\n");
                 }
@@ -356,6 +380,8 @@ class AdminSmiley extends PublicModule
                 if($key != 0)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_MOVE_ADMIN_SMILEY_UP, $key);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     list($this->aSmilies[$key], $this->aSmilies[$key-1]) = [$this->aSmilies[$key-1], $this->aSmilies[$key]];
                     Functions::file_put_contents('vars/adminsmilies.var', implode("\n", array_map(['Functions', 'implodeByTab'], $this->aSmilies)) . "\n");
                     if(file_exists('cache/BBCode.cache.php'))
@@ -378,6 +404,8 @@ class AdminSmiley extends PublicModule
                 if($key != count($this->smilies)-1)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_MOVE_SMILEY_DOWN, $key);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     list($this->smilies[$key], $this->smilies[$key+1]) = [$this->smilies[$key+1], $this->smilies[$key]];
                     Functions::file_put_contents('vars/smilies.var', implode("\n", array_map(['Functions', 'implodeByTab'], $this->smilies)) . "\n");
                     if(file_exists('cache/BBCode.cache.php'))
@@ -391,6 +419,8 @@ class AdminSmiley extends PublicModule
                 if($key != count($this->tSmilies)-1)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_MOVE_TOPIC_SMILEY_DOWN, $key);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     list($this->tSmilies[$key], $this->tSmilies[$key+1]) = [$this->tSmilies[$key+1], $this->tSmilies[$key]];
                     Functions::file_put_contents('vars/tsmilies.var', implode("\n", array_map(['Functions', 'implodeByTab'], $this->tSmilies)) . "\n");
                 }
@@ -402,6 +432,8 @@ class AdminSmiley extends PublicModule
                 if($key != count($this->aSmilies)-1)
                 {
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_MOVE_ADMIN_SMILEY_DOWN, $key);
+                    if(!Functions::checkCSRFTokens())
+                        Template::getInstance()->printMessage('permission_denied');
                     list($this->aSmilies[$key], $this->aSmilies[$key+1]) = [$this->aSmilies[$key+1], $this->aSmilies[$key]];
                     Functions::file_put_contents('vars/adminsmilies.var', implode("\n", array_map(['Functions', 'implodeByTab'], $this->aSmilies)) . "\n");
                     if(file_exists('cache/BBCode.cache.php'))
@@ -418,7 +450,8 @@ class AdminSmiley extends PublicModule
             PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_SMILEY_SHOW_SMILIES);
             Template::getInstance()->assign(['smilies' => $this->smilies,
                 'tSmilies' => $this->tSmilies,
-                'aSmilies' => $this->aSmilies]);
+                'aSmilies' => $this->aSmilies,
+                'csrfToken' => Auth::getInstance()->getCSRFToken()]);
             break;
         }
         Template::getInstance()->printPage(Functions::handleMode($this->mode, self::$modeTable, __CLASS__, 'ad_smilies'), ['errors' => $this->errors]);

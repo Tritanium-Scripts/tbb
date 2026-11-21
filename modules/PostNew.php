@@ -131,6 +131,8 @@ class PostNew extends PublicModule
             //...or final save
             elseif(Functions::getValueFromGlobals('save') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(($size = count($this->newPost['choices'])) < 2)
                     $this->errors[] = Language::getInstance()->getString('please_enter_at_least_two_choices');
                 if(empty($this->newPost['title']))
@@ -199,6 +201,8 @@ class PostNew extends PublicModule
             //...or final save
             elseif(Functions::getValueFromGlobals('save') == 'yes')
             {
+                if(!Functions::checkCSRFTokens())
+                    Template::getInstance()->printMessage('permission_denied');
                 if(empty($this->newPost['title']))
                     $this->errors[] = Language::getInstance()->getString('please_enter_a_title');
                 if(empty($this->newPost['post']))
@@ -237,6 +241,7 @@ class PostNew extends PublicModule
                 'isXHTML' => $this->forum[7][1] == '1'],
             'preview' => $this->preview,
             'isMod' => Functions::checkModOfForum($this->forum),
+            'csrfToken' => Auth::getInstance()->getCSRFToken(),
             'errors' => $this->errors], null , ',' . $this->forum[0]);
     }
 
