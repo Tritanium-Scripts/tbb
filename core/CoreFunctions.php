@@ -457,6 +457,20 @@ abstract class CoreFunctions
     }
 
     /**
+     * PHP's {@link getimagesize()} with SSRF protection, if function usage is enabled.
+     */
+    public static function getimagesize(string $filename)
+    {
+        if(Config::getInstance()->getCfgVal('use_getimagesize') == 1)
+        {
+            $image = @file_get_contents($filename, false, stream_context_create(['http' => ['follow_location' => 0, 'max_redirects' => 1]]));
+            if($image !== false)
+                return @getimagesizefromstring($image);
+        }
+        return false;
+    }
+
+    /**
      * Returns remote IP address based on the directive to save them or not.
      *
      * @return string IP address to save with postings

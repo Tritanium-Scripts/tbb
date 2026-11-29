@@ -523,7 +523,8 @@ class Profile extends PublicModule
             {
                 $this->userData[10] = Functions::addHTTP($this->userData[10]);
                 list($this->userData['avatarWidth'], $this->userData['avatarHeight']) = [Config::getInstance()->getCfgVal('avatar_width'), Config::getInstance()->getCfgVal('avatar_height')];
-                if(Config::getInstance()->getCfgVal('use_getimagesize') == 1 && ($avatar = @getimagesize($this->userData[10])) != false)
+                $avatar = Functions::getimagesize($this->userData[10]);
+                if($avatar != false)
                 {
                     if($this->userData['avatarWidth'] > $avatar[0])
                         $this->userData['avatarWidth'] = $avatar[0];

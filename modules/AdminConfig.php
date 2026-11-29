@@ -211,8 +211,8 @@ class AdminConfig extends PublicModule
                 if(!Functions::checkCSRFTokens())
                     Template::getInstance()->printMessage('permission_denied');
                 $newSettings = Functions::getValueFromGlobals('settings');
-                //Check number of settings minus the three template ones NOT configured here
-                if(is_array($newSettings) && count($newSettings) == count(Config::getInstance()->getCfgSet())-3)
+                //Check number of settings minus the template ones NOT configured here
+                if(is_array($newSettings) && count($newSettings) < count(Config::getInstance()->getCfgSet()))
                 {
                     list($newSettings[2], $newSettings[5], $newSettings[26], $newSettings[27], $newSettings[28], $newSettings[29], $newSettings[65]) = array_map('htmlspecialchars', [$newSettings[2], $newSettings[5], $newSettings[26], $newSettings[27], $newSettings[28], $newSettings[29], $newSettings[65]]);
                     $newSettings[7] = Config::getInstance()->getCfgVal('uc_message');

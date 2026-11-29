@@ -303,7 +303,8 @@ class Forum extends PublicModule
                     {
                         $curPoster['userAvatar'] = Functions::addHTTP($curPoster['userAvatar']);
                         list($curWidth, $curHeight) = [Config::getInstance()->getCfgVal('avatar_width'), Config::getInstance()->getCfgVal('avatar_height')];
-                        if(Config::getInstance()->getCfgVal('use_getimagesize') == 1 && ($avatar = @getimagesize($curPoster['userAvatar'])) != false)
+                        $avatar = Functions::getimagesize($curPoster['userAvatar']);
+                        if($avatar != false)
                         {
                             if($curWidth > $avatar[0])
                                 $curWidth = $avatar[0];
