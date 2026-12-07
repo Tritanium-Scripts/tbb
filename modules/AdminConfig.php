@@ -211,23 +211,31 @@ class AdminConfig extends PublicModule
                 if(!Functions::checkCSRFTokens())
                     Template::getInstance()->printMessage('permission_denied');
                 $newSettings = Functions::getValueFromGlobals('settings');
-                //Check number of settings minus the template ones NOT configured here
-                if(is_array($newSettings) && count($newSettings) < count(Config::getInstance()->getCfgSet()))
+                if(is_array($newSettings))
                 {
-                    list($newSettings[2], $newSettings[5], $newSettings[26], $newSettings[27], $newSettings[28], $newSettings[29], $newSettings[65]) = array_map('htmlspecialchars', [$newSettings[2], $newSettings[5], $newSettings[26], $newSettings[27], $newSettings[28], $newSettings[29], $newSettings[65]]);
-                    $newSettings[7] = Config::getInstance()->getCfgVal('uc_message');
-                    $newSettings[9] = !isset($newSettings[9]) ? '' : implode(',', $newSettings[9]);
-                    $newSettings[38] = Config::getInstance()->getCfgVal('css_file');
-                    if($newSettings[49] == '1' && !function_exists('disk_free_space'))
-                        $newSettings[49] = '0';
-                    $newSettings[56] = Config::getInstance()->getCfgVal('default_tpl');
-                    $newSettings[70] = Config::getInstance()->getCfgVal('select_tpls');
-                    $newSettings[71] = Config::getInstance()->getCfgVal('select_styles');
-                    $newSettings[73] = Functions::strtolower($newSettings[73]); //Lower file extensions
-                    ksort($newSettings);
-                    Functions::file_put_contents('vars/settings.var', implode("\n", $newSettings));
-                    Logger::getInstance()->log('%s edited board settings', Logger::LOG_ACP_ACTION);
-                    Template::getInstance()->printMessage('new_settings_saved');
+                    //Check number of settings minus the ones NOT configured/submitted here
+                    $targetSize = count(Config::getInstance()->getCfgSet());
+                    $actualSize = count($newSettings);
+                    if($actualSize >= $targetSize-4 && $actualSize < $targetSize)
+                    {
+                        list($newSettings[2], $newSettings[5], $newSettings[26], $newSettings[27], $newSettings[28], $newSettings[29], $newSettings[65]) = array_map('htmlspecialchars', [$newSettings[2], $newSettings[5], $newSettings[26], $newSettings[27], $newSettings[28], $newSettings[29], $newSettings[65]]);
+                        $newSettings[7] = Config::getInstance()->getCfgVal('uc_message');
+                        $newSettings[9] = !isset($newSettings[9]) ? '' : implode(',', $newSettings[9]);
+                        $newSettings[38] = Config::getInstance()->getCfgVal('css_file');
+                        if($newSettings[49] == '1' && !function_exists('disk_free_space'))
+                            $newSettings[49] = '0';
+                        $newSettings[56] = Config::getInstance()->getCfgVal('default_tpl');
+                        $newSettings[70] = Config::getInstance()->getCfgVal('select_tpls');
+                        $newSettings[71] = Config::getInstance()->getCfgVal('select_styles');
+                        $newSettings[73] = Functions::strtolower($newSettings[73]); //Lower file extensions
+                        if(empty($newSettings[73]))
+                            //Prevent no limitations and therefore upload of PHP scripts by falling back to default
+                            $newSettings[73] = Config::getInstance()->getCfgVal('upload_allowed_ext');
+                        ksort($newSettings);
+                        Functions::file_put_contents('vars/settings.var', implode("\n", $newSettings));
+                        Logger::getInstance()->log('%s edited board settings', Logger::LOG_ACP_ACTION);
+                        Template::getInstance()->printMessage('new_settings_saved');
+                    }
                 }
             }
             //Get time zones
