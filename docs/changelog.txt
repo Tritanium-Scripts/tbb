@@ -1,6 +1,6 @@
 **********************************************************
 Tritanium Bulletin Board 1.5+ - Changelog (German version)
-Last changed: 2026-11-15 (Version 1.11.0)
+Last changed: 2026-12-13 (Version 1.11.0)
 **********************************************************
 
 2026: Version 1.11.0

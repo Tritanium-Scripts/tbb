@@ -19,6 +19,7 @@ class Profile extends PublicModule
      *  cdn.akamai.steamstatic.com
      *  cdn.cloudflare.steamstatic.com
      *  steamcdn-a.akamaihd.net
+     *  shared.fastly.steamstatic.com
      *
      * @var string Host name of Steam's CDN
      */
@@ -429,7 +430,7 @@ class Profile extends PublicModule
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_PROFILE_VIEW_ACHIEVEMENTS, $game, $achievements);
                     Template::getInstance()->assign($achievements);
                     //Cache entire template assign code
-                    Functions::file_put_contents($cacheFile, '<?php Template::getInstance()->assign(unserialize(\'' . Functions::str_replace("'", "\'", serialize($achievements)) . '\')); ?>', LOCK_EX, false, false);
+                    Functions::file_put_contents($cacheFile, '<?php Template::getInstance()->assign(json_decode(\'' . Functions::str_replace("'", "\'", json_encode($achievements)) . '\', true, 512, JSON_BIGINT_AS_STRING)); ?>', LOCK_EX, false, false);
                 }
                 else
                     foreach($dom->getElementsByTagName('error') as $curError)
@@ -493,7 +494,7 @@ class Profile extends PublicModule
                     PlugIns::getInstance()->callHook(PlugIns::HOOK_PROFILE_VIEW_ACHIEVEMENTS, $game, $achievements);
                     Template::getInstance()->assign($achievements);
                     //Cache entire template assign code
-                    Functions::file_put_contents($cacheFile, '<?php Template::getInstance()->assign(unserialize(\'' . Functions::str_replace("'", "\'", serialize($achievements)) . '\')); ?>', LOCK_EX, false, false);
+                    Functions::file_put_contents($cacheFile, '<?php Template::getInstance()->assign(json_decode(\'' . Functions::str_replace("'", "\'", json_encode($achievements)) . '\', true, 512, JSON_BIGINT_AS_STRING)); ?>', LOCK_EX, false, false);
                 }
             }
             break;
@@ -571,14 +572,14 @@ class Profile extends PublicModule
     private function refreshSteamGames(string $cacheFile): bool
     {
         $refreshed = empty($this->webApiKey)
-            ? $this->refreshSteamGamesByXmlData($cacheFile)
-            : $this->refreshSteamGamesByWebApi($cacheFile);
+            ? $this->refreshSteamGamesByXmlData()
+            : $this->refreshSteamGamesByWebApi();
         if($refreshed)
         {
             //Sort by display game name
             usort($this->steamGames, fn($game1, $game2) => strcmp($game1[2], $game2[2]));
             //Cache game data
-            Functions::file_put_contents($cacheFile, '<?php $this->userData[18] = unserialize(\'' . serialize($this->userData[18]) . '\'); $this->steamGames = unserialize(\'' . serialize($this->steamGames) . '\'); ?>', LOCK_EX, false, false);
+            Functions::file_put_contents($cacheFile, '<?php $this->userData[18] = json_decode(\'' . json_encode($this->userData[18]) . '\', true, 512, JSON_BIGINT_AS_STRING); $this->steamGames = json_decode(\'' . json_encode($this->steamGames) . '\', true, 512, JSON_BIGINT_AS_STRING); ?>', LOCK_EX, false, false);
         }
         return $refreshed;
     }
@@ -586,11 +587,10 @@ class Profile extends PublicModule
     /**
      * Refreshed user's Steam profile and games by using (deprecated) community XML data.
      *
-     * @param string $cacheFile Name of file to chache Steam games into
      * @return bool Refresh was successful
      * @link https://partner.steamgames.com/documentation/community_data
      */
-    private function refreshSteamGamesByXmlData(string $cacheFile): bool
+    private function refreshSteamGamesByXmlData(): bool
     {
         $source = Functions::loadURL('https://steamcommunity.com/' . (ctype_digit($this->userData[18]) ? 'profiles/' : 'id/') . $this->userData[18] . '/games/?tab=all&l=' . Language::getInstance()->getString('steam_language') . '&xml=1', $this->isFGC, $this->isCURL);
         if(empty($source))
@@ -638,12 +638,11 @@ class Profile extends PublicModule
     /**
      * Refreshed user's Steam profile and games by using web API.
      *
-     * @param string $cacheFile Name of file to chache Steam games into
      * @return bool Refresh was successful
      * @link https://partner.steamgames.com/doc/webapi_overview
      * @link https://developer.valvesoftware.com/wiki/Steam_Web_API
      */
-    private function refreshSteamGamesByWebApi(string $cacheFile): bool
+    private function refreshSteamGamesByWebApi(): bool
     {
         $playerId = $this->getSteamPlayerId();
         if(empty($playerId))
