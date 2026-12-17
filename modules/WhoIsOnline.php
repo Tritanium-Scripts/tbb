@@ -628,7 +628,7 @@ class WhoIsOnline extends PublicModule
         if($found)
             Functions::file_put_contents('vars/wio.var', implode("\n", $wioFile));
         else
-            Functions::file_put_contents('vars/wio.var', (count($wioFile) > 0 ? "\n" : '') . time() . "\t" . Auth::getInstance()->getWIOID() . "\t" . $id . "\t\t" . Auth::getInstance()->isGhost() . "\t" . htmlspecialchars($_SERVER['HTTP_USER_AGENT']), FILE_APPEND);
+            Functions::file_put_contents('vars/wio.var', (count($wioFile) > 0 ? "\n" : '') . time() . "\t" . Auth::getInstance()->getWIOID() . "\t" . $id . "\t\t" . Auth::getInstance()->isGhost() . "\t" . htmlspecialchars($_SERVER['HTTP_USER_AGENT'] ?? ''), FILE_APPEND);
         Functions::releaseLock('wio');
     }
 

@@ -197,7 +197,7 @@ class Posting extends PublicModule
 //PostReply
             case 'reply':
             case 'save':
-            setcookie('upbwhere', INDEXFILE . '?faction=reply&forum_id=' . $this->forum[0] . '&thread_id=' . $this->topicID); //Redir cookie after login
+            Functions::setcookie('upbwhere', INDEXFILE . '?faction=reply&forum_id=' . $this->forum[0] . '&thread_id=' . $this->topicID); //Redir cookie after login
             //Specific checks and navbar for this mode
             NavBar::getInstance()->addElement(Language::getInstance()->getString('post_new_reply'), INDEXFILE . '?faction=reply&amp;thread_id=' . $this->topicID . '&amp;forum_id=' . $this->forum[0] . SID_AMPER);
             if(!Functions::checkUserAccess($this->forum, 2, 8))
@@ -758,7 +758,7 @@ class Posting extends PublicModule
                         }
                         //Mark as voted
                         $_SESSION['session_poll_' . $this->topic[7]] = true;
-                        setcookie('cookie_poll_' . $this->topic[7], '1', time()+3600*24*365, Config::getInstance()->getCfgVal('path_to_forum'));
+                        Functions::setcookie('cookie_poll_' . $this->topic[7], '1', time()+3600*24*365);
                         header('Location: ' . INDEXFILE . '?mode=viewthread&forum_id=' . $this->forum[0] . '&thread=' . $this->topicID . SID_AMPER_RAW);
                         Template::getInstance()->printMessage('vote_added');
                     }

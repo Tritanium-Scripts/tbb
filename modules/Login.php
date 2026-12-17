@@ -139,7 +139,7 @@ class Login extends PublicModule
                             $_SESSION['userID'] = $curMember[1];
                             $_SESSION['userHash'] = $this->loginPass;
                             //Login cookie-based
-                            setcookie('cookie_xbbuser', $curMember[1] . "\t" . $this->loginPass, Functions::getValueFromGlobals('stayli') == 'yes' ? time()+60*60*24*365 : 0, Config::getInstance()->getCfgVal('path_to_forum'));
+                            Functions::setcookie('cookie_xbbuser', $curMember[1] . "\t" . $this->loginPass, Functions::getValueFromGlobals('stayli') == 'yes' ? time()+60*60*24*365 : 0);
                             //Delete guest ID from WIO to work with user ID from now on
                             WhoIsOnline::getInstance()->delete($_SESSION['session_upbwio']);
                             //Set ghost state
@@ -213,7 +213,7 @@ class Login extends PublicModule
                 //Delete user ID from WIO to work with previous guest ID form now on
                 WhoIsOnline::getInstance()->delete($_SESSION['userID']);
                 //Logout cookie-based
-                setcookie('cookie_xbbuser', '', time()-1000, Config::getInstance()->getCfgVal('path_to_forum'));
+                Functions::setcookie('cookie_xbbuser', '', time()-1000);
                 //Logout session-based
                 unset($_SESSION['userID'], $_SESSION['userHash']);
                 if(Auth::getInstance()->isGhost())

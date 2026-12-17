@@ -106,7 +106,7 @@ class PostNew extends PublicModule
 //PostNewPoll
             case 'newpoll':
             case 'step2':
-            setcookie('upbwhere', INDEXFILE . '?faction=newpoll&forum_id=' . $this->forum[0]); //Redir cookie after login
+            Functions::setcookie('upbwhere', INDEXFILE . '?faction=newpoll&forum_id=' . $this->forum[0]); //Redir cookie after login
             //Specific checks and navbar for this mode
             NavBar::getInstance()->addElement(Language::getInstance()->getString('post_new_poll'), INDEXFILE . '?faction=newpoll&amp;forum_id=' . $this->forum[0] . SID_AMPER);
             if(!Functions::checkUserAccess($this->forum, 3, 9))
@@ -186,7 +186,7 @@ class PostNew extends PublicModule
 
 //PostNewTopic
             case 'newtopic':
-            setcookie('upbwhere', INDEXFILE . '?faction=newtopic&forum_id=' . $this->forum[0]); //Redir cookie after login
+            Functions::setcookie('upbwhere', INDEXFILE . '?faction=newtopic&forum_id=' . $this->forum[0]); //Redir cookie after login
             //Specific checks and navbar for this mode
             NavBar::getInstance()->addElement(Language::getInstance()->getString('post_new_topic'), INDEXFILE . '?faction=newtopic&amp;forum_id=' . $this->forum[0] . SID_AMPER);
             if(!Functions::checkUserAccess($this->forum, 1, 7))

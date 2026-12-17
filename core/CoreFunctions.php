@@ -1037,6 +1037,19 @@ abstract class CoreFunctions
     }
 
     /**
+     * PHP's {@link setcookie()} with default options.
+     *
+     * @param string $name Name of cookie to set
+     * @param string $value Value of cookie to set
+     * @param int $expires Optional expiration timestamp
+     * @return bool Succesfully sent
+     */
+    public static function setcookie(string $name, string $value, int $expires=0): bool
+    {
+        return setcookie($name, $value, ['expires' => $expires, 'path' => Config::getInstance()->getCfgVal('path_to_forum'), 'samesite' => 'Lax']);
+    }
+
+    /**
      * Sets using file caching feature.
      *
      * @param bool $caching Use file caching

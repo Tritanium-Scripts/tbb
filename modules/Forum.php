@@ -106,8 +106,8 @@ class Forum extends PublicModule
 //ViewForum
             case 'viewforum':
             //Manage cookies
-            setcookie('upbwhere', INDEXFILE . '?mode=viewforum&forum_id=' . $this->forumID); //Redir cookie after login
-            setcookie('forum_' . $this->forumID, time(), time()+60*60*24*365, Config::getInstance()->getCfgVal('path_to_forum')); //Cookie to detect last visit
+            Functions::setcookie('upbwhere', INDEXFILE . '?mode=viewforum&forum_id=' . $this->forumID); //Redir cookie after login
+            Functions::setcookie('forum_' . $this->forumID, time(), time()+60*60*24*365); //Cookie to detect last visit
             //Process forum and its topics
             $forum = Functions::getForumData($this->forumID) or Template::getInstance()->printMessage('forum_not_found');
             if(!Functions::checkUserAccess($forum, 0))
@@ -203,9 +203,9 @@ class Forum extends PublicModule
 //ViewTopic
             case 'viewthread':
             //Manage cookies
-            setcookie('upbwhere', INDEXFILE . '?mode=viewthread&forum_id=' . $this->forumID . '&thread=' . $this->topicID);
-            setcookie('forum_' . $this->forumID, time(), time()+60*60*24*365, Config::getInstance()->getCfgVal('path_to_forum'));
-            setcookie('topic_' . $this->forumID . '_' . $this->topicID, time(), time()+60*60*24*365, Config::getInstance()->getCfgVal('path_to_forum'));
+            Functions::setcookie('upbwhere', INDEXFILE . '?mode=viewthread&forum_id=' . $this->forumID . '&thread=' . $this->topicID);
+            Functions::setcookie('forum_' . $this->forumID, time(), time()+60*60*24*365);
+            Functions::setcookie('topic_' . $this->forumID . '_' . $this->topicID, time(), time()+60*60*24*365);
             //Process topic and its posts
             $forum = Functions::getForumData($this->forumID) or Template::getInstance()->printMessage('forum_not_found');
             if(!Functions::checkUserAccess($forum, 0))
@@ -353,7 +353,7 @@ class Forum extends PublicModule
 
 //ViewTodaysPosts
             case 'todaysPosts':
-            setcookie('upbwhere', INDEXFILE . '?faction=todaysPosts');
+            Functions::setcookie('upbwhere', INDEXFILE . '?faction=todaysPosts');
             NavBar::getInstance()->addElement(Language::getInstance()->getString('todays_posts'), INDEXFILE . '?faction=todaysPosts');
             $todaysPosts = [];
             $todaysPostsFile = Functions::file_get_contents('vars/todayposts.var');
@@ -477,10 +477,10 @@ class Forum extends PublicModule
 
             case 'markAll':
             //Prepare cookie data to set for each forum
-            $cookieData = [time(), time()+60*60*24*365, Config::getInstance()->getCfgVal('path_to_forum')];
+            $cookieData = [time(), time()+60*60*24*365];
             PlugIns::getInstance()->callHook(PlugIns::HOOK_FORUM_MARK_ALL, $cookieData);
             foreach(array_map(fn($curForum) => current(Functions::explodeByTab($curForum)), Functions::file('vars/foren.var')) as $curForumID)
-                setcookie('forum_' . $curForumID, $cookieData[0], $cookieData[1], $cookieData[2]);
+                Functions::setcookie('forum_' . $curForumID, $cookieData[0], $cookieData[1]);
             //Simple, wasn't it?
             header('Location: ' . INDEXFILE . SID_QMARK);
             Template::getInstance()->printMessage('forums_marked_as_read');
@@ -489,7 +489,7 @@ class Forum extends PublicModule
 //ForumIndex
             default:
             //Manage cookie
-            setcookie('upbwhere', INDEXFILE);
+            Functions::setcookie('upbwhere', INDEXFILE);
             //Process categories and forums
             $topicCounter = $postCounter = 0;
             $cats = $forums = $newestPosts = $processedCats = [];

@@ -249,7 +249,7 @@ class Profile extends PublicModule
                             {
                                 $_SESSION['userHash'] = $this->userData[2];
                                 if(isset($_COOKIE['cookie_xbbuser']))
-                                    setcookie('cookie_xbbuser', $this->userData[1] . "\t" . $this->userData[2], time()+3600*24*365, Config::getInstance()->getCfgVal('path_to_forum'));
+                                    Functions::setcookie('cookie_xbbuser', $this->userData[1] . "\t" . $this->userData[2], time()+3600*24*365);
                             }
                         }
                         //Update to file
