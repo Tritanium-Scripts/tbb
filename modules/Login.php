@@ -26,6 +26,13 @@ class Login extends PublicModule
     private string $loginPass;
 
     /**
+     * Number of unsuccesful attempts to login.
+     *
+     * @var int Counted invalid login tries
+     */
+    private int $loginAttempts;
+
+    /**
      * Translates a mode to its template file.
      *
      * @var array Mode and template counterparts
@@ -45,6 +52,7 @@ class Login extends PublicModule
         parent::__construct();
         $this->loginName = Functions::latin9ToEntities(htmlspecialchars(Functions::trim(Functions::getValueFromGlobals('login_name'))));
         $this->loginPass = Functions::getValueFromGlobals('login_pw');
+        $this->loginAttempts = $_SESSION['loginAttempts'] ?? 0;
         $this->mode = $fAction;
         PlugIns::getInstance()->callHook(PlugIns::HOOK_LOGIN_INIT);
     }
@@ -77,6 +85,8 @@ class Login extends PublicModule
                 $this->errors[] = Language::getInstance()->getString('please_enter_your_user_name');
             if(empty($this->loginPass))
                 $this->errors[] = Language::getInstance()->getString('please_enter_your_password');
+            if($this->loginAttempts > 3 && time()-$_SESSION['lastLoginAttempt'] < $this->loginAttempts*15)
+                $this->errors[] = Language::getInstance()->getString('too_many_login_attempts_try_again_later');
             if(empty($this->errors))
             {
                 //Prerequisite are met, prepare data
@@ -106,6 +116,7 @@ class Login extends PublicModule
                         elseif(!in_array($this->loginPass, ($curPasses = (Functions::explodeByTab($curMember[2] . "\t")))) //Attach additional tab to make sure [1] is set in any case
                             && !in_array($oldLoginPass, $curPasses))
                         {
+                            $this->loginAttempts++;
                             $this->errors[] = Language::getInstance()->getString('wrong_password');
                             $this->loginName = $curMember[0]; //Undo strtolower for template
                             Logger::getInstance()->log('Login with wrong password for user "' . Functions::str_replace('%', '%%', $curMember[0]) . '" (ID: ' . $curMember[1] . ') failed', Logger::LOG_FAILED_LOGIN);
@@ -114,6 +125,8 @@ class Login extends PublicModule
                         //All ok, do login
                         else
                         {
+                            if($this->loginAttempts > 0)
+                                unset($_SESSION['loginAttempts'], $_SESSION['lastLoginAttempt']);
                             //Update last seen value
                             $curMember[16] = time();
                             //Remove custom TPLs and styles, if it was prohibited in the meantime
@@ -158,9 +171,12 @@ class Login extends PublicModule
                 //Not found in "member DB"
                 if(!$found)
                 {
+                    $this->loginAttempts++;
                     $this->errors[] = Language::getInstance()->getString('user_not_found');
                     Logger::getInstance()->log('Login with unknown user "' . Functions::str_replace('%', '%%', $this->loginName) . '" failed', Logger::LOG_FAILED_LOGIN);
                 }
+                $_SESSION['loginAttempts'] = $this->loginAttempts;
+                $_SESSION['lastLoginAttempt'] = time();
             }
             break;
 

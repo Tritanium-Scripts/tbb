@@ -1,6 +1,6 @@
 **********************************************************
 Tritanium Bulletin Board 1.5+ - Changelog (German version)
-Last changed: 2026-12-13 (Version 1.11.0)
+Last changed: 2026-12-19 (Version 1.11.0)
 **********************************************************
 
 2026: Version 1.11.0
@@ -9,7 +9,7 @@ Last changed: 2026-12-13 (Version 1.11.0)
     - PHP 8.4 Anpassungen
     - PHP 8.5 Anpassungen
     - Viele Typenfehler korrigiert
-    - Zusätzliche Sicherheitsmaßnahmen
+    - Zahlreiche zusätzliche Sicherheitsmaßnahmen
     - Steam-Spiele können per Ajax nicht mehr ohne Autorisierung neu geladen werden
     - Suchen in Forum ohne Berechtigung unter keinen Umständen mehr möglich
     - Hinweis auf unbekannte Kategorie wurde beim Editieren und Löschen im ACP nicht angezeigt
@@ -32,6 +32,7 @@ Last changed: 2026-12-13 (Version 1.11.0)
     - Admins werden nicht mehr automatisch gesperrt nach Aufrufen von unbekannten Modi
     - Editieren des eigenen Profils wertet doppelte und gesperrte E-Mail-Adresse aus
     - Bildzugriffe gegen SSRF-Attacken abgesichert
+    - Limitierung von Anmeldeversuchen mit zunehmender Wartezeit
 
 30.05.2024: Version 1.10.1 (offiziell)
     - Typenfehler korrigiert
