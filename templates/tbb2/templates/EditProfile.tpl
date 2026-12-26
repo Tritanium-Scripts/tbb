@@ -157,6 +157,10 @@ function refreshGames()
    <table border="0" cellpadding="2" cellspacing="0" style="width:100%;">
     <tr><td class="divInfoBox" colspan="2"><span class="fontNorm"><img src="{Template::getInstance()->getTplDir()}images/icons/info.png" alt="" class="imageIcon" /> {Language::getInstance()->getString('change_password_info')}</span></td></tr>
     <tr>
+     <td style="padding:3px; width:20%;"><span class="fontNorm">{Language::getInstance()->getString('old_password_colon')}</span></td>
+     <td style="padding:3px; width:80%;"><input class="formText" type="password" name="old_pw" style="width:250px;" /></td>
+    </tr>
+    <tr>
      <td style="padding:3px; width:20%;"><span class="fontNorm">{Language::getInstance()->getString('new_password_colon')}</span></td>
      <td style="padding:3px; width:80%;"><input class="formText" type="password" name="new_pw1" style="width:250px;" /></td>
     </tr>

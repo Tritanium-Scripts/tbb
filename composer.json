@@ -30,7 +30,7 @@
     },
     "require": {
         "php": ">=7.4",
-        "smarty/smarty": "5.8.*"
+        "smarty/smarty": "5.9.*"
     },
     "require-dev": {
         "oomphinc/composer-installers-extender": "2.*"

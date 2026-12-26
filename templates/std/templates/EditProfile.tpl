@@ -136,6 +136,10 @@ function refreshGames()
  <tr><td class="kat" colspan="2"><span class="kat">{Language::getInstance()->getString('change_password')}</span></td></tr>
  <tr><td class="td1" colspan="2"><span class="small">{Language::getInstance()->getString('change_password_info')}</span></td></tr>
  <tr>
+  <td class="td1" style="font-weight:bold; width:20%;"><span class="norm">{Language::getInstance()->getString('old_password_colon')}</span></td>
+  <td class="td1" style="width:80%;"><input type="password" name="old_pw" style="width:250px;" /></td>
+ </tr>
+ <tr>
   <td class="td1" style="font-weight:bold; width:20%;"><span class="norm">{Language::getInstance()->getString('new_password_colon')}</span></td>
   <td class="td1" style="width:80%;"><input type="password" name="new_pw1" style="width:250px;" /></td>
  </tr>

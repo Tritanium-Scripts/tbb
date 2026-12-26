@@ -1,10 +1,10 @@
 **********************************************************
 Tritanium Bulletin Board 1.5+ - Changelog (German version)
-Last changed: 2026-12-19 (Version 1.11.0)
+Last changed: 2026-12-26 (Version 1.11.0)
 **********************************************************
 
 2026: Version 1.11.0
-    - Smarty auf Version 5.8.5 aktualisiert
+    - Smarty auf Version 5.9.5 aktualisiert
     - Boterkennung verbessert
     - PHP 8.4 Anpassungen
     - PHP 8.5 Anpassungen
@@ -33,6 +33,7 @@ Last changed: 2026-12-19 (Version 1.11.0)
     - Editieren des eigenen Profils wertet doppelte und gesperrte E-Mail-Adresse aus
     - Bildzugriffe gegen SSRF-Attacken abgesichert
     - Limitierung von Anmeldeversuchen mit zunehmender Wartezeit
+    - Eigenes Passwort ändern erfordert bisheriges Passwort
 
 30.05.2024: Version 1.10.1 (offiziell)
     - Typenfehler korrigiert

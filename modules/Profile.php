@@ -234,6 +234,14 @@ class Profile extends PublicModule
                     $newPass = Functions::getValueFromGlobals('new_pw1');
                     if($newPass != Functions::getValueFromGlobals('new_pw2'))
                         $this->errors[] = Language::getInstance()->getString('new_passwords_do_not_match');
+                    $oldPass = Functions::getValueFromGlobals('old_pw');
+                    if(!empty($oldPass) || !empty($newPass))
+                    {
+                        if(empty($newPass))
+                            $this->errors[] = Language::getInstance()->getString('please_enter_your_password', 'Login');
+                        if(!hash_equals(Functions::explodeByTab($this->userData[2])[0], Functions::getHash($oldPass)))
+                            $this->errors[] = Language::getInstance()->getString('wrong_password', 'Login');
+                    }
                     //Write updates?
                     if(empty($this->errors))
                     {
