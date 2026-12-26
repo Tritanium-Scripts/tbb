@@ -83,7 +83,7 @@
  </tr>
  <tr>
   <td class="td1" style="vertical-align:top; width:50%;"><span class="norm" style="font-weight:bold;"><a href="{$smarty.const.INDEXFILE}?faction=adminPlugIns{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('plug_ins')}</a></span><br /><span class="small">{Language::getInstance()->getString('plug_ins_text')}</span></td>
-  <td class="td1" style="vertical-align:top; width:50%;" />
+  <td class="td1" style="vertical-align:top; width:50%;"><span class="norm" style="font-weight:bold;"><a href="{$smarty.const.INDEXFILE}?faction=adminStats{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('statistics')}</a></span><br /><span class="small">{Language::getInstance()->getString('statistics_text')}</span></td>
  </tr>
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_INDEX_ADMINISTRATION}
 </table>

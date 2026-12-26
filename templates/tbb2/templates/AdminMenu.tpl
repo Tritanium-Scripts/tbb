@@ -22,6 +22,7 @@
     <tr><td class="cellNav{if $action == 'AdminMailList'}Active{/if}" onclick="window.location.href='{$smarty.const.INDEXFILE}?faction=ad_emailist{$smarty.const.SID_AMPER}';"><a class="fontNav" href="{$smarty.const.INDEXFILE}?faction=ad_emailist{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('email_list')}</a></td></tr>
     <tr><td class="cellNav{if $action == 'AdminDeleteOld'}Active{/if}" onclick="window.location.href='{$smarty.const.INDEXFILE}?faction=ad_killposts{$smarty.const.SID_AMPER}';"><a class="fontNav" href="{$smarty.const.INDEXFILE}?faction=ad_killposts{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('delete_old_topics')}</a></td></tr>
     <tr><td class="cellNav{if $action == 'AdminPlugIns'}Active{/if}" onclick="window.location.href='{$smarty.const.INDEXFILE}?faction=adminPlugIns{$smarty.const.SID_AMPER}';"><a class="fontNav" href="{$smarty.const.INDEXFILE}?faction=adminPlugIns{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('plug_ins')}</a></td></tr>
+    <tr><td class="cellNav{if $action == 'AdminStats'}Active{/if}" onclick="window.location.href='{$smarty.const.INDEXFILE}?faction=adminStats{$smarty.const.SID_AMPER}';"><a class="fontNav" href="{$smarty.const.INDEXFILE}?faction=adminStats{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('statistics')}</a></td></tr>
     <tr><td class="cellNavNone"><hr class="lineNav" /></td></tr>
    </table>
   </td>

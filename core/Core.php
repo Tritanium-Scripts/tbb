@@ -96,7 +96,8 @@ class Core
         'adminTemplate' => 'AdminTemplate',
         'adminCalendar' => 'AdminCalendar',
         'adminPlugIns' => 'AdminPlugIns',
-        'adminMailBlock' => 'AdminMailBlock'];
+        'adminMailBlock' => 'AdminMailBlock',
+        'adminStats' => 'AdminStats'];
 
     /**
      * Some initial PHP stuff and preparations.

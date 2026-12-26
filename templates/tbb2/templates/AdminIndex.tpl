@@ -118,7 +118,10 @@
       <span class="fontBig"><a href="{$smarty.const.INDEXFILE}?faction=adminPlugIns{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('plug_ins')}</a></span><br />
       <span class="fontSmall">{Language::getInstance()->getString('plug_ins_text')}</span>
      </td>
-     <td style="padding:10px; vertical-align:top;" />
+     <td style="padding:10px; vertical-align:top;">
+      <span class="fontBig"><a href="{$smarty.const.INDEXFILE}?faction=adminStats{$smarty.const.SID_AMPER}">{Language::getInstance()->getString('statistics')}</a></span><br />
+      <span class="fontSmall">{Language::getInstance()->getString('statistics_text')}</span>
+     </td>
     </tr>
 {plugin_hook hook=PlugIns::HOOK_TPL_ADMIN_INDEX_ADMINISTRATION}
    </table>
