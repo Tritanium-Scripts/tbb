@@ -28,11 +28,36 @@ class AdminStats extends PublicModule
                 $membersByRegYear[$curRegYear]++;
             }
             arsort($membersByRegYear, SORT_NUMERIC);
-            PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_STATS, $membersByRegYear);
             //Cache into session
             $_SESSION['membersByRegYear'] = $membersByRegYear;
         }
-        Template::getInstance()->printPage('AdminStats', 'membersByRegYear', $_SESSION['membersByRegYear']);
+        if(!isset($_SESSION['postsByYear']))
+        {
+            $postsByYear = [];
+            foreach(array_map(fn($forum) => current(Functions::explodeByTab($forum)), Functions::file('vars/foren.var', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)) as $curForumID)
+            {
+                $curTopicIndex = Functions::file('foren/' . $curForumID . '-threads.xbb') ?: [];
+                foreach($curTopicIndex as $curTopicID)
+                {
+                    $curTopicFile = Functions::file('foren/' . $curForumID . '-' . $curTopicID . '.xbb');
+                    $curTopicData = Functions::explodeByTab(array_shift($curTopicFile));
+                    if($curTopicData[0] == 'm')
+                        continue;
+                    foreach($curTopicFile as $curPost)
+                    {
+                        $curPostYear = intval(substr(Functions::explodeByTab($curPost)[2], 0, 4));
+                        $postsByYear[$curPostYear] ??= 0;
+                        $postsByYear[$curPostYear]++;
+                    }
+                }
+            }
+            arsort($postsByYear, SORT_NUMERIC);
+            //Cache into session
+            $_SESSION['postsByYear'] = $postsByYear;
+        }
+        PlugIns::getInstance()->callHook(PlugIns::HOOK_ADMIN_STATS);
+        Template::getInstance()->printPage('AdminStats', ['membersByRegYear' => $_SESSION['membersByRegYear'],
+            'postsByYear' => $_SESSION['postsByYear']]);
     }
 }
 ?>
