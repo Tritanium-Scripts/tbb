@@ -234,13 +234,17 @@ class Profile extends PublicModule
                     $newPass = Functions::getValueFromGlobals('new_pw1');
                     if($newPass != Functions::getValueFromGlobals('new_pw2'))
                         $this->errors[] = Language::getInstance()->getString('new_passwords_do_not_match');
-                    $oldPass = Functions::getValueFromGlobals('old_pw');
-                    if(!empty($oldPass) || !empty($newPass))
+                    $isOwnProfile = !Auth::getInstance()->isAdmin() || Auth::getInstance()->getUserID() == $this->userData[1];
+                    if($isOwnProfile)
                     {
-                        if(empty($newPass))
-                            $this->errors[] = Language::getInstance()->getString('please_enter_your_password', 'Login');
-                        if(!hash_equals(Functions::explodeByTab($this->userData[2])[0], Functions::getHash($oldPass)))
-                            $this->errors[] = Language::getInstance()->getString('wrong_password', 'Login');
+                        $oldPass = Functions::getValueFromGlobals('old_pw');
+                        if(!empty($oldPass) || !empty($newPass))
+                        {
+                            if(empty($newPass))
+                                $this->errors[] = Language::getInstance()->getString('please_enter_your_password', 'Login');
+                            if(!hash_equals(Functions::explodeByTab($this->userData[2])[0], Functions::getHash($oldPass)))
+                                $this->errors[] = Language::getInstance()->getString('wrong_password', 'Login');
+                        }
                     }
                     //Write updates?
                     if(empty($this->errors))
@@ -253,7 +257,7 @@ class Profile extends PublicModule
                             //Hash new password and update session and cookie logins
                             $this->userData[2] = Functions::getHash($newPass);
                             //Only refresh if user is not admin and editing other profiles or current user updating himself
-                            if(!Auth::getInstance()->isAdmin() || Auth::getInstance()->getUserID() == $this->userData[1])
+                            if($isOwnProfile)
                             {
                                 $_SESSION['userHash'] = $this->userData[2];
                                 if(isset($_COOKIE['cookie_xbbuser']))
