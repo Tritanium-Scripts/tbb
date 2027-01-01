@@ -3,14 +3,14 @@
  * Defines various constants.
  *
  * @author Christoph Jahn <chris@tritanium-scripts.com>
- * @copyright Copyright (c) 2010-2026 Tritanium Scripts
+ * @copyright Copyright (c) 2010-2027 Tritanium Scripts
  * @license http://creativecommons.org/licenses/by-nc-sa/3.0/ Creative Commons 3.0 by-nc-sa
  * @package TBB1
  */
 define('SCRIPTSTART', microtime(true));
 define('INDEXFILE', 'index.php');
 define('ERR_REPORTING', E_ERROR | E_PARSE); //Report only errors in case of Composer warnings
-define('COPYRIGHT_YEAR', 2026); //Displayed in page footer
+define('COPYRIGHT_YEAR', 2027); //Displayed in page footer
 /*
  * Two version numbers of this script are used
  * to prevent selective bug using in case of

@@ -1,9 +1,9 @@
 **********************************************************
 Tritanium Bulletin Board 1.5+ - Changelog (German version)
-Last changed: 2026-12-29 (Version 1.11.0)
+Last changed: 2027-01-01 (Version 1.11.0)
 **********************************************************
 
-2026: Version 1.11.0
+2027: Version 1.11.0
     - Smarty auf Version 5.9.5 aktualisiert
     - Boterkennung verbessert
     - PHP 8.4 Anpassungen
@@ -403,5 +403,5 @@ Last changed: 2026-12-29 (Version 1.11.0)
     - Verbesserte Locking-Technik verhindert die Vergabe von gleichen IDs bei neuen Benutzern, Themen und Umfragen und falschen Mitgliederzahlen im Falle von DDoS-ähnlichen Attacken
 
 Written by Chrissyx
-(c) 2010–2026 Tritanium Scripts
+(c) 2010–2027 Tritanium Scripts
 http://www.tritanium-scripts.com/
